@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: my-first-web-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/curso_dio
+    username: postgres
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Configuração customizada para o seu JWT
+api:
+  security:
+    token:
+      # O sistema busca a variável de ambiente JWT_SECRET.
+      # Se não achar, usa esse texto longo como padrão de segurança.
+      secret: ${JWT_SECRET:746869732d69732d612d766572792d7365637572652d616e642d6c6f6e672d6b6579}
+
+server:
+  port: 8080
