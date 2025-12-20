@@ -3,6 +3,7 @@ package dev.joao.api.modules.catalogo.controller;
 import dev.joao.api.modules.catalogo.dto.CategoriaRequestDTO;
 import dev.joao.api.modules.catalogo.dto.CategoriaResponseDTO;
 import dev.joao.api.modules.catalogo.service.CategoriaService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,14 +20,16 @@ public class CategoriaController {
     }
 
     @PostMapping("criar")
-    public ResponseEntity<CategoriaResponseDTO> salvar(@RequestBody CategoriaRequestDTO dto) {
+    public ResponseEntity<CategoriaResponseDTO> salvar(@Valid  @RequestBody CategoriaRequestDTO dto) {
         CategoriaResponseDTO response = categoriaService.criar(dto);
         return ResponseEntity.status(201).body(response);
     }
 
-    @GetMapping
+    @GetMapping("listar-todos")
     public ResponseEntity<List<CategoriaResponseDTO>> listar() {
         List<CategoriaResponseDTO> categorias = categoriaService.listarTodas();
         return ResponseEntity.ok(categorias);
     }
+
+
 }

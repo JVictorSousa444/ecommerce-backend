@@ -11,7 +11,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/usuarios/") // Simplifiquei a rota para /usuarios
+@RequestMapping("/usuarios/")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -22,7 +22,6 @@ public class UsuarioController {
 
     @PostMapping("criar")
     public ResponseEntity<UsuarioResponseDTO> criarUsuario(@RequestBody UsuarioRequestDTO dto) {
-        // O Controller agora é apenas uma linha de execução
         UsuarioResponseDTO response = usuarioService.registrarNovoUsuario(dto);
         return ResponseEntity.status(201).body(response);
     }

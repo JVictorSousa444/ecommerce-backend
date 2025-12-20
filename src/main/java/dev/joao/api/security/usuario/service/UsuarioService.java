@@ -30,13 +30,11 @@ public class UsuarioService {
 
     @Transactional
     public UsuarioResponseDTO registrarNovoUsuario(UsuarioRequestDTO dto) {
-        // 1. Lógica de busca de Roles movida para cá
         Set<Role> roles = dto.getRoles().stream()
                 .map(nome -> roleRepository.findByNome(nome)
                         .orElseThrow(() -> new RuntimeException("Role não encontrada: " + nome)))
                 .collect(Collectors.toSet());
 
-        // 2. Criação da entidade
         Usuario usuario = new Usuario();
         usuario.setUsername(dto.getUsername());
         usuario.setPassword(passwordEncoder.encode(dto.getPassword()));
@@ -45,7 +43,6 @@ public class UsuarioService {
 
         Usuario salvo = usuarioRepository.save(usuario);
 
-        // 3. Conversão para o DTO de saída
         return new UsuarioResponseDTO(
                 salvo.getId(),
                 salvo.getUsername(),

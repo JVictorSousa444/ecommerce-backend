@@ -17,13 +17,13 @@ public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(unique = true, nullable = false)
     private String username;
 
     @Column(nullable = false)
-    @JsonIgnore // O Jackson (quem cria o JSON) vai ignorar esse campo ao enviar dados para o usuário
+    @JsonIgnore
     private String password;
 
     private Boolean enabled;

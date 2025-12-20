@@ -3,14 +3,13 @@ package dev.joao.api.security.usuario.controller; // Define o pacote do controla
 import dev.joao.api.security.usuario.service.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
 @RestController
+//@CrossOrigin(origins = "http://localhost:4200") // Permite que o Angular acesse este Controller
+@CrossOrigin(origins = "http://10.0.0.222:4200")
 @RequestMapping("/auth")
 public class AuthController {
 

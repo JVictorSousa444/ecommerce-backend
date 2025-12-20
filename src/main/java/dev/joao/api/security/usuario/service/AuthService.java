@@ -18,7 +18,6 @@ public class AuthService {
     }
 
     public String autenticar(String username, String password) {
-        // Toda a "mágica" que explicamos antes fica aqui
         Authentication auth = authManager.authenticate(
                 new UsernamePasswordAuthenticationToken(username, password)
         );

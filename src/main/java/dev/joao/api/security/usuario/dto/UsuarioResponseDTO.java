@@ -8,7 +8,7 @@ import java.util.Set;
 @Data
 @AllArgsConstructor
 public class UsuarioResponseDTO {
-    private Integer id;
+    private Long id;
     private String username;
     private Set<String> roles;
 }

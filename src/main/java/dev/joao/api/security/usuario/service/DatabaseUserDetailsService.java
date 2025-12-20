@@ -16,22 +16,22 @@ import java.util.stream.Collectors;
 
 //Esta classe é responsável por converter os dados do seu banco de dados em um formato que o Spring Security entenda.
 
-@Service // Indica que esta classe é um serviço gerenciado pelo Spring
-public class DatabaseUserDetailsService implements UserDetailsService { // Implementa interface obrigatória do Spring Security
+@Service
+public class DatabaseUserDetailsService implements UserDetailsService {
 
-    private final UsuarioRepository usuarioRepository; // Declara a dependência do repositório
+    private final UsuarioRepository usuarioRepository;
 
-    public DatabaseUserDetailsService(UsuarioRepository usuarioRepository) { // Construtor para injeção de dependência
-        this.usuarioRepository = usuarioRepository; // Atribui o repositório injetado
+    public DatabaseUserDetailsService(UsuarioRepository usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
     }
 
-    @Override // Sobrescreve o método de busca de usuário por nome
-    @Transactional // Garante que a conexão com o banco fique aberta para carregar as Roles (Lazy Loading)
+    @Override
+    @Transactional
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException { // Método principal de autenticação
 
-        Usuario usuario = usuarioRepository.findByUsername(username) // Busca o usuário no banco pelo nome
-                .orElseThrow(() -> { // Caso não encontre, lança uma exceção
-                    return new UsernameNotFoundException("Usuário não encontrado"); // Mensagem de erro padrão
+        Usuario usuario = usuarioRepository.findByUsername(username)
+                .orElseThrow(() -> {
+                    return new UsernameNotFoundException("Usuário não encontrado");
                 });
 
         boolean isEnabled = usuario.getEnabled() != null && usuario.getEnabled(); // Verifica se o usuário está ativo

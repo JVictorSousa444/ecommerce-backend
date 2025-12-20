@@ -10,5 +10,5 @@ public class ProdutoResponseDTO {
     private String descricao;
     private BigDecimal preco;
     private Integer estoqueAtual;
-    private String nomeCategoria; // Devolvemos o nome da categoria para o front-end
+    private String nomeCategoria;
 }

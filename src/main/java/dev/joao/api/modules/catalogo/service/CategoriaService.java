@@ -19,14 +19,11 @@ public class CategoriaService {
     }
 
     public CategoriaResponseDTO criar(CategoriaRequestDTO dto) {
-        // Transforma DTO em Entity para salvar no banco
         Categoria categoria = new Categoria();
         categoria.setNome(dto.getNome());
 
-        // O banco gera o ID aqui
         Categoria salva = categoriaRepository.save(categoria);
 
-        // Transforma a Entity (com ID) em ResponseDTO para devolver ao Controller
         CategoriaResponseDTO response = new CategoriaResponseDTO();
         response.setId(salva.getId()); // Aqui pegamos o ID gerado!
         response.setNome(salva.getNome());
@@ -35,11 +32,22 @@ public class CategoriaService {
     }
 
     public List<CategoriaResponseDTO> listarTodas() {
-        return categoriaRepository.findAll().stream()
-                .map(categoria -> new CategoriaResponseDTO(
-                        categoria.getId(),
-                        categoria.getNome()
-                ))
+
+        List<Categoria> categorias = categoriaRepository.findAll();
+
+        if(categorias.isEmpty()){
+            throw new RuntimeException("Nenhuma Categoria encontrada");
+        }
+
+        return categorias.stream()
+                .map(this::converterParaResponse)
                 .collect(Collectors.toList());
+    }
+
+    private CategoriaResponseDTO converterParaResponse(Categoria categoria) {
+        CategoriaResponseDTO response = new CategoriaResponseDTO();
+        response.setId(categoria.getId());
+        response.setNome(categoria.getNome());
+        return response;
     }
 }

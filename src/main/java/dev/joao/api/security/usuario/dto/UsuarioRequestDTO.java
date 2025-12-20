@@ -10,8 +10,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UsuarioRequestDTO {
-    // Não incluímos o ID aqui pois o banco gera o ID sozinho
     private String username;
     private String password;
-    private Set<String> roles; // Recebemos apenas os nomes das roles (ex: "ADMIN")
+    private Set<String> roles;
 }
